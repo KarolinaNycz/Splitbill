@@ -31,7 +31,7 @@ $isProjects = $currentPath === '/projects' || str_starts_with($currentPath, '/pr
                 : (systemPrefersDark ? 'dark' : 'light');
         })();
     </script>
-    <link rel="stylesheet" href="/styles/dashboard.css">
+    <link rel="stylesheet" href="/styles/dashboard.css?v=<?= (int) filemtime(dirname(__DIR__) . '/styles/dashboard.css') ?>">
 </head>
 <body>
     <header class="site-header">
@@ -61,6 +61,6 @@ $isProjects = $currentPath === '/projects' || str_starts_with($currentPath, '/pr
         </nav>
     </header>
     <?= $content ?>
-    <script src="/js/theme.js" defer></script>
+    <script src="/js/theme.js?v=<?= (int) filemtime(dirname(__DIR__) . '/js/theme.js') ?>" defer></script>
 </body>
 </html>
