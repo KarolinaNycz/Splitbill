@@ -9,8 +9,8 @@ final class DefaultController extends AppController
     public function index(): void
     {
         $this->render('home', [
-            'pageTitle' => 'ProjectFlow',
-            'heading' => 'Zarządzaj projektami w jednym miejscu',
+            'pageTitle' => 'SplitBill',
+            'heading' => 'Dziel rachunki szybko i po równo',
         ]);
     }
 

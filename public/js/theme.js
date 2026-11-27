@@ -1,5 +1,3 @@
-alert('Hello from theme.js');
-
 const storageKey = 'theme';
 const rootElement = document.documentElement;
 const themeToggle = document.querySelector('.theme-toggle');

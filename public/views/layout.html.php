@@ -2,14 +2,15 @@
 $currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
 $isHome = $currentPath === '/';
 $isDashboard = $currentPath === '/dashboard';
-$isProjects = $currentPath === '/projects' || str_starts_with($currentPath, '/projects/');
+$isBillHistory = $currentPath === '/bills/history';
+$isLoggedIn = isset($_SESSION['user']);
 ?>
 <!doctype html>
 <html lang="pl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= htmlspecialchars($pageTitle ?? 'ProjectFlow') ?></title>
+    <title><?= htmlspecialchars($pageTitle ?? 'SplitBill') ?></title>
     <script>
         (function () {
             const storageKey = 'theme';
@@ -36,12 +37,17 @@ $isProjects = $currentPath === '/projects' || str_starts_with($currentPath, '/pr
 <body>
     <header class="site-header">
         <nav class="site-nav" aria-label="Główna nawigacja">
-            <a class="site-logo" href="/">ProjectFlow</a>
+            <a class="site-logo" href="/">SplitBill</a>
             <div class="site-nav__links">
                 <a href="/"<?= $isHome ? ' class="is-active" aria-current="page"' : '' ?>>Start</a>
-                <a href="/dashboard"<?= $isDashboard ? ' class="is-active" aria-current="page"' : '' ?>>Dashboard</a>
-                <a href="/projects"<?= $isProjects ? ' class="is-active" aria-current="page"' : '' ?>>Projekty</a>
-                <a href="/login">Wyloguj</a>
+                <a href="/dashboard"<?= $isDashboard ? ' class="is-active" aria-current="page"' : '' ?>>Podziel rachunek</a>
+                <a href="/bills/history"<?= $isBillHistory ? ' class="is-active" aria-current="page"' : '' ?>>Historia rachunków</a>
+                <?php if ($isLoggedIn): ?>
+                    <a href="/logout">Wyloguj</a>
+                <?php else: ?>
+                    <a href="/login"<?= $currentPath === '/login' ? ' class="is-active" aria-current="page"' : '' ?>>Logowanie</a>
+                    <a href="/register"<?= $currentPath === '/register' ? ' class="is-active" aria-current="page"' : '' ?>>Rejestracja</a>
+                <?php endif; ?>
                 <button
                     class="theme-toggle"
                     type="button"
