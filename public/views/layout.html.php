@@ -43,7 +43,10 @@ $isLoggedIn = isset($_SESSION['user']);
                 <a href="/dashboard"<?= $isDashboard ? ' class="is-active" aria-current="page"' : '' ?>>Podziel rachunek</a>
                 <a href="/bills/history"<?= $isBillHistory ? ' class="is-active" aria-current="page"' : '' ?>>Historia rachunków</a>
                 <?php if ($isLoggedIn): ?>
-                    <a href="/logout">Wyloguj</a>
+                    <form class="site-nav__logout" action="/logout" method="post">
+                        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(\App\Csrf::token()) ?>">
+                        <button type="submit">Wyloguj</button>
+                    </form>
                 <?php else: ?>
                     <a href="/login"<?= $currentPath === '/login' ? ' class="is-active" aria-current="page"' : '' ?>>Logowanie</a>
                     <a href="/register"<?= $currentPath === '/register' ? ' class="is-active" aria-current="page"' : '' ?>>Rejestracja</a>

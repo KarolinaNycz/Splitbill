@@ -19,7 +19,7 @@ $routing->get('/login', SecurityController::class, 'login');
 $routing->post('/login', SecurityController::class, 'login');
 $routing->get('/register', SecurityController::class, 'register');
 $routing->post('/register', SecurityController::class, 'register');
-$routing->get('/logout', SecurityController::class, 'logout');
+$routing->post('/logout', SecurityController::class, 'logout');
 $routing->get('/dashboard', DashboardController::class, 'index');
 $routing->post('/dashboard', DashboardController::class, 'index');
 $routing->post('/dashboard/save', DashboardController::class, 'save');

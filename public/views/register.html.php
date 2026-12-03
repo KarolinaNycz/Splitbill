@@ -8,6 +8,7 @@
         <?php endif; ?>
 
         <form class="auth-form" action="/register" method="post">
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(\App\Csrf::token()) ?>">
             <label for="email">Adres e-mail</label>
             <input id="email" name="email" type="email" value="<?= htmlspecialchars($email ?? '') ?>" autocomplete="email" required>
 

@@ -12,6 +12,7 @@
             <p class="form-message form-message--error" role="alert"><?= htmlspecialchars($error) ?></p>
         <?php endif; ?>
         <form class="auth-form" action="/login" method="post">
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(\App\Csrf::token()) ?>">
             <label for="email">Adres e-mail</label>
             <input id="email" name="email" type="email" value="<?= htmlspecialchars($email ?? '') ?>" autocomplete="email" required>
             <label for="password">Hasło</label>
