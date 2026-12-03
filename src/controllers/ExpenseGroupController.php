@@ -80,12 +80,12 @@ final class ExpenseGroupController extends AppController
         $amount = $this->postString('amount');
         $currencyCode = $this->postString('currency');
         $payerId = filter_input(INPUT_POST, 'payer_id', FILTER_VALIDATE_INT);
-        $memberEmails = (new ExpenseGroupRepository())->members($id);
+        $members = (new ExpenseGroupRepository())->members($id);
         $selected = filter_input(INPUT_POST, 'participants', FILTER_VALIDATE_INT, FILTER_REQUIRE_ARRAY) ?? [];
         $participantIds = is_array($selected) ? array_values(array_unique(array_filter($selected, 'is_int'))) : [];
         $validParticipants = is_array($selected) && $participantIds !== []
             && count($participantIds) === count($selected)
-            && array_diff($participantIds, array_keys($memberEmails)) === [];
+            && array_diff($participantIds, array_keys($members)) === [];
         $currency = Currency::tryFrom($currencyCode);
         $totalCents = $this->parseAmount($amount);
 
@@ -94,7 +94,7 @@ final class ExpenseGroupController extends AppController
                 'Podaj nazwę wydatku o długości od 1 do 150 znaków.',
             $totalCents === null => 'Podaj dodatnią kwotę z maksymalnie dwoma miejscami po przecinku.',
             $currency === null => 'Wybierz walutę.',
-            !is_int($payerId), !isset($memberEmails[$payerId]) => 'Wybierz płatnika z grupy.',
+            !is_int($payerId), !isset($members[$payerId]) => 'Wybierz płatnika z grupy.',
             !$validParticipants => 'Wybierz co najmniej jednego uczestnika z grupy.',
             default => null,
         };

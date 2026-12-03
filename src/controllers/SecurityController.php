@@ -46,6 +46,8 @@ final class SecurityController extends AppController
     public function register(): void
     {
         if ($this->isPost()) {
+            $displayNameInput = $_POST['display_name'] ?? '';
+            $displayName = is_string($displayNameInput) ? trim($displayNameInput, " \t\r\n\v\f") : '';
             $email = trim((string) ($_POST['email'] ?? ''));
             $password = (string) ($_POST['password'] ?? '');
             $passwordRepeat = (string) ($_POST['password_repeat'] ?? '');
@@ -56,6 +58,8 @@ final class SecurityController extends AppController
                 $error = self::CSRF_ERROR;
             } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
                 $error = 'Podaj poprawny adres e-mail.';
+            } elseif (!is_string($displayNameInput) || preg_match('/\A[^\p{Cc}]{0,50}\z/u', $displayName) !== 1) {
+                $error = 'Nazwa wyświetlana może mieć maksymalnie 50 znaków i musi mieścić się w jednym wierszu.';
             } elseif (strlen($password) < 6) {
                 $error = 'Hasło musi mieć co najmniej 6 znaków.';
             } elseif ($password !== $passwordRepeat) {
@@ -73,12 +77,13 @@ final class SecurityController extends AppController
                     'pageTitle' => 'Rejestracja',
                     'error' => $error,
                     'email' => $email,
+                    'displayName' => $displayName,
                 ]);
 
                 return;
             }
 
-            $users->create($email, $password);
+            $users->create($email, $password, $displayName === '' ? null : $displayName);
             $_SESSION['success'] = 'Konto zostało utworzone. Możesz się zalogować.';
 
             header('Location: /login', true, 303);

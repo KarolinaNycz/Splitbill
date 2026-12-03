@@ -33,7 +33,7 @@ $memberLabel = static fn (int $id): string => $id === $userId
         <section class="bill-card" aria-labelledby="group-members-heading">
             <h2 id="group-members-heading">Członkowie grupy</h2>
             <ul class="group-members">
-                <?php foreach ($members as $id => $email): ?>
+                <?php foreach (array_keys($members) as $id): ?>
                     <li>
                         <?= htmlspecialchars($memberLabel($id)) ?>
                         <?php if ($group->isOwnedBy($id)): ?><small>– właściciel</small><?php endif; ?>
@@ -70,7 +70,7 @@ $memberLabel = static fn (int $id): string => $id === $userId
                 </select>
                 <label for="expense-payer">Kto zapłacił?</label>
                 <select id="expense-payer" name="payer_id" required>
-                    <?php foreach ($members as $id => $email): ?>
+                    <?php foreach (array_keys($members) as $id): ?>
                         <option value="<?= $id ?>"<?= ($expenseForm['payer'] ?? $userId) === $id ? ' selected' : '' ?>>
                             <?= htmlspecialchars($memberLabel($id)) ?>
                         </option>
@@ -78,7 +78,7 @@ $memberLabel = static fn (int $id): string => $id === $userId
                 </select>
                 <fieldset class="expense-participants">
                     <legend>Podziel po równo między</legend>
-                    <?php foreach ($members as $id => $email): ?>
+                    <?php foreach (array_keys($members) as $id): ?>
                         <label>
                             <input name="participants[]" type="checkbox" value="<?= $id ?>"
                                 <?= in_array($id, $expenseForm['participants'] ?? array_keys($members), true) ? ' checked' : '' ?>>

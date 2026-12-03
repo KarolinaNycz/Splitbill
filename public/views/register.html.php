@@ -9,6 +9,11 @@
 
         <form class="auth-form" action="/register" method="post">
             <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(\App\Csrf::token()) ?>">
+            <label for="display-name">Nazwa wyświetlana (opcjonalnie)</label>
+            <input id="display-name" name="display_name" maxlength="50" autocomplete="nickname"
+                   value="<?= htmlspecialchars($displayName ?? '') ?>" placeholder="np. Kasia W.">
+            <small>Tak zobaczą Cię osoby w Twoich grupach.</small>
+
             <label for="email">Adres e-mail</label>
             <input id="email" name="email" type="email" value="<?= htmlspecialchars($email ?? '') ?>" autocomplete="email" required>
 

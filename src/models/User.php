@@ -10,6 +10,7 @@ final readonly class User
         private int $id,
         private string $email,
         private string $passwordHash,
+        private ?string $displayName = null,
     ) {
     }
 
@@ -21,6 +22,11 @@ final readonly class User
     public function getEmail(): string
     {
         return $this->email;
+    }
+
+    public function getDisplayName(): string
+    {
+        return $this->displayName ?? $this->email;
     }
 
     public function verifyPassword(string $password): bool

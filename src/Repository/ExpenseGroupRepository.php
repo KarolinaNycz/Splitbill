@@ -56,11 +56,11 @@ final class ExpenseGroupRepository
         return (int) $statement->fetchColumn();
     }
 
-    /** @return array<int, string> User IDs mapped to emails. */
+    /** @return array<int, string> User IDs mapped to display labels. */
     public function members(int $groupId): array
     {
         $statement = Database::connection()->prepare(
-            'SELECT u.id, u.email
+            'SELECT u.id, COALESCE(u.display_name, u.email)
              FROM users u
              JOIN (
                  SELECT owner_id AS user_id FROM expense_groups WHERE id = :owned_group

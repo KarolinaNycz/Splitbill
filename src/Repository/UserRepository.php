@@ -13,7 +13,7 @@ final class UserRepository
     public function findByEmail(string $email): ?User
     {
         $statement = Database::connection()->prepare(
-            'SELECT id, email, password FROM users WHERE email = :email LIMIT 1',
+            'SELECT id, email, password, display_name FROM users WHERE email = :email LIMIT 1',
         );
         $statement->execute(['email' => $email]);
         $row = $statement->fetch(PDO::FETCH_ASSOC);
@@ -26,17 +26,19 @@ final class UserRepository
             id: (int) $row['id'],
             email: $row['email'],
             passwordHash: $row['password'],
+            displayName: $row['display_name'],
         );
     }
 
-    public function create(string $email, string $password): void
+    public function create(string $email, string $password, ?string $displayName = null): void
     {
         $statement = Database::connection()->prepare(
-            'INSERT INTO users (email, password) VALUES (:email, :password)',
+            'INSERT INTO users (email, password, display_name) VALUES (:email, :password, :display_name)',
         );
         $statement->execute([
             'email' => $email,
             'password' => password_hash($password, PASSWORD_DEFAULT),
+            'display_name' => $displayName,
         ]);
     }
 }
