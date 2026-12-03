@@ -14,11 +14,9 @@ final class SecurityController extends AppController
             $email = trim((string) ($_POST['email'] ?? ''));
             $password = (string) ($_POST['password'] ?? '');
 
-            // sprawdzamy czy email jest w bazie danych
             $user = (new UserRepository())->findByEmail($email);
 
-            // porównujemy hash hasła z tym przesłanym w formularzu
-            if ($user === null || !password_verify($password, $user['password'])) {
+            if ($user === null || !$user->verifyPassword($password)) {
                 $this->render('login', [
                     'pageTitle' => 'Logowanie',
                     'formHeading' => 'Zaloguj się do SplitBill',
@@ -29,11 +27,10 @@ final class SecurityController extends AppController
                 return;
             }
 
-            // tworzymy sesję użytkownika
             session_regenerate_id(true);
             $_SESSION['user'] = [
-                'id' => (int) $user['id'],
-                'email' => $user['email'],
+                'id' => $user->getId(),
+                'email' => $user->getEmail(),
             ];
 
             header('Location: /dashboard');

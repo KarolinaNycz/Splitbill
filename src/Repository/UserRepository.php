@@ -5,19 +5,28 @@ declare(strict_types=1);
 namespace App\Repository;
 
 use App\Database;
+use App\Model\User;
 use PDO;
 
 final class UserRepository
 {
-    public function findByEmail(string $email): ?array
+    public function findByEmail(string $email): ?User
     {
         $statement = Database::connection()->prepare(
             'SELECT id, email, password FROM users WHERE email = :email LIMIT 1',
         );
         $statement->execute(['email' => $email]);
-        $user = $statement->fetch(PDO::FETCH_ASSOC);
+        $row = $statement->fetch(PDO::FETCH_ASSOC);
 
-        return $user === false ? null : $user;
+        if ($row === false) {
+            return null;
+        }
+
+        return new User(
+            id: (int) $row['id'],
+            email: $row['email'],
+            passwordHash: $row['password'],
+        );
     }
 
     public function create(string $email, string $password): void
