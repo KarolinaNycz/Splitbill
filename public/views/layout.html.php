@@ -3,6 +3,7 @@ $currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
 $isHome = $currentPath === '/';
 $isDashboard = $currentPath === '/dashboard';
 $isBillHistory = $currentPath === '/bills/history';
+$isGroups = $currentPath === '/groups' || str_starts_with($currentPath, '/groups/');
 $isLoggedIn = isset($_SESSION['user']);
 ?>
 <!doctype html>
@@ -42,6 +43,7 @@ $isLoggedIn = isset($_SESSION['user']);
                 <a href="/"<?= $isHome ? ' class="is-active" aria-current="page"' : '' ?>>Start</a>
                 <a href="/dashboard"<?= $isDashboard ? ' class="is-active" aria-current="page"' : '' ?>>Podziel rachunek</a>
                 <a href="/bills/history"<?= $isBillHistory ? ' class="is-active" aria-current="page"' : '' ?>>Historia rachunków</a>
+                <a href="/groups"<?= $isGroups ? ' class="is-active"' : '' ?><?= $currentPath === '/groups' ? ' aria-current="page"' : '' ?>>Moje grupy</a>
                 <?php if ($isLoggedIn): ?>
                     <form class="site-nav__logout" action="/logout" method="post">
                         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(\App\Csrf::token()) ?>">

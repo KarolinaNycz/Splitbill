@@ -27,6 +27,8 @@ services:
       - ./database/01-create-projects.sql:/docker-entrypoint-initdb.d/02-create-projects.sql:ro
       - ./database/03-create-bills.sql:/docker-entrypoint-initdb.d/03-create-bills.sql:ro
       - ./database/04-add-bill-currency.sql:/docker-entrypoint-initdb.d/04-add-bill-currency.sql:ro
+      - ./database/05-create-expense-groups.sql:/docker-entrypoint-initdb.d/05-create-expense-groups.sql:ro
+      - ./database/06-create-group-expenses.sql:/docker-entrypoint-initdb.d/06-create-group-expenses.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-wdpai} -d ${POSTGRES_DB:-wdpai}"]
       interval: 5s

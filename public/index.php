@@ -6,7 +6,7 @@ require_once dirname(__DIR__) . '/vendor/autoload.php';
 
 use App\Controller\DashboardController;
 use App\Controller\DefaultController;
-use App\Controller\ProjectController;
+use App\Controller\ExpenseGroupController;
 use App\Controller\SecurityController;
 use App\Routing;
 
@@ -24,10 +24,11 @@ $routing->get('/dashboard', DashboardController::class, 'index');
 $routing->post('/dashboard', DashboardController::class, 'index');
 $routing->post('/dashboard/save', DashboardController::class, 'save');
 $routing->get('/bills/history', DashboardController::class, 'history');
-$routing->get('/projects', ProjectController::class, 'index');
-$routing->post('/projects', ProjectController::class, 'create');
-$routing->post('/projects/{id}/update', ProjectController::class, 'update');
-$routing->post('/projects/{id}/delete', ProjectController::class, 'delete');
+$routing->get('/groups', ExpenseGroupController::class, 'index');
+$routing->post('/groups', ExpenseGroupController::class, 'create');
+$routing->get('/groups/{id}', ExpenseGroupController::class, 'show');
+$routing->post('/groups/{id}/members', ExpenseGroupController::class, 'addMember');
+$routing->post('/groups/{id}/expenses', ExpenseGroupController::class, 'addExpense');
 
 $routeFound = $routing->dispatch(
     $_SERVER['REQUEST_METHOD'],
