@@ -125,7 +125,7 @@ final class SecurityController extends AppController
     {
         $this->render('login', [
             'pageTitle' => 'Logowanie',
-            'formHeading' => 'Zaloguj się do SplitBill',
+            'formHeading' => 'Zaloguj się',
             'email' => $email,
             'error' => $error,
         ]);

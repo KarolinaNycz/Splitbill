@@ -1,6 +1,7 @@
 <main class="auth-page">
-    <section class="auth-card">
-        <h1><?= htmlspecialchars($formHeading) ?></h1>
+    <a class="auth-brand" href="/">Split<span>Bill</span></a>
+    <section class="auth-card" aria-labelledby="login-heading">
+        <h1 id="login-heading"><?= htmlspecialchars($formHeading) ?></h1>
         <p class="auth-card__description">Wpisz dane podane podczas rejestracji.</p>
         <?php if (!empty($_SESSION['success'])): ?>
             <p class="form-message form-message--success" role="status">

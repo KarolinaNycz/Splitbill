@@ -5,6 +5,8 @@ $isDashboard = $currentPath === '/dashboard';
 $isBillHistory = $currentPath === '/bills/history';
 $isGroups = $currentPath === '/groups' || str_starts_with($currentPath, '/groups/');
 $isLoggedIn = isset($_SESSION['user']);
+$isAuthPage = in_array($template, ['login', 'register'], true);
+$bodyClass = $isAuthPage ? 'auth-shell' : ($isLoggedIn ? 'app-shell' : '');
 ?>
 <!doctype html>
 <html lang="pl">
@@ -35,20 +37,22 @@ $isLoggedIn = isset($_SESSION['user']);
     </script>
     <link rel="stylesheet" href="/styles/dashboard.css?v=<?= (int) filemtime(dirname(__DIR__) . '/styles/dashboard.css') ?>">
 </head>
-<body<?= $isLoggedIn ? ' class="app-shell"' : '' ?>>
+<body<?= $bodyClass !== '' ? ' class="' . $bodyClass . '"' : '' ?>>
     <header class="site-header">
         <div class="site-nav">
-            <a class="site-logo" href="/">SplitBill</a>
-            <nav class="site-nav__links" aria-label="Główna nawigacja">
-                <a href="/"<?= $isHome ? ' class="is-active" aria-current="page"' : '' ?>><?= $isLoggedIn ? 'Pulpit' : 'Start' ?></a>
-                <a href="/groups"<?= $isGroups ? ' class="is-active" aria-current="' . ($currentPath === '/groups' ? 'page' : 'location') . '"' : '' ?>>Moje grupy</a>
-                <a href="/dashboard"<?= $isDashboard ? ' class="is-active" aria-current="page"' : '' ?>>Podziel rachunek</a>
-                <a href="/bills/history"<?= $isBillHistory ? ' class="is-active" aria-current="page"' : '' ?>>Historia rachunków</a>
-                <?php if (!$isLoggedIn): ?>
-                    <a href="/login"<?= $currentPath === '/login' ? ' class="is-active" aria-current="page"' : '' ?>>Logowanie</a>
-                    <a href="/register"<?= $currentPath === '/register' ? ' class="is-active" aria-current="page"' : '' ?>>Rejestracja</a>
-                <?php endif; ?>
-            </nav>
+            <?php if (!$isAuthPage): ?>
+                <a class="site-logo" href="/">Split<span>Bill</span></a>
+                <nav class="site-nav__links" aria-label="Główna nawigacja">
+                    <a href="/"<?= $isHome ? ' class="is-active" aria-current="page"' : '' ?>><?= $isLoggedIn ? 'Pulpit' : 'Start' ?></a>
+                    <a href="/groups"<?= $isGroups ? ' class="is-active" aria-current="' . ($currentPath === '/groups' ? 'page' : 'location') . '"' : '' ?>>Moje grupy</a>
+                    <a href="/dashboard"<?= $isDashboard ? ' class="is-active" aria-current="page"' : '' ?>>Podziel rachunek</a>
+                    <a href="/bills/history"<?= $isBillHistory ? ' class="is-active" aria-current="page"' : '' ?>>Historia rachunków</a>
+                    <?php if (!$isLoggedIn): ?>
+                        <a href="/login">Logowanie</a>
+                        <a href="/register">Rejestracja</a>
+                    <?php endif; ?>
+                </nav>
+            <?php endif; ?>
             <div class="site-nav__actions">
                 <?php if ($isLoggedIn): ?>
                     <form class="site-nav__logout" action="/logout" method="post">

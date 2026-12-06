@@ -1,6 +1,7 @@
 <main class="auth-page">
-    <section class="auth-card">
-        <h1>Utwórz konto</h1>
+    <a class="auth-brand" href="/">Split<span>Bill</span></a>
+    <section class="auth-card" aria-labelledby="register-heading">
+        <h1 id="register-heading">Utwórz konto</h1>
         <p class="auth-card__description">Rejestracja zajmie tylko chwilę.</p>
 
         <?php if (!empty($error)): ?>

@@ -233,7 +233,7 @@ html[data-theme="dark"] .theme-toggle__icon--sun {
     display: block;
 }
 
-.app-shell {
+:is(.app-shell, .auth-shell) {
     --color-primary: #6d28d9;
     --color-primary-hover: #5720b2;
     --color-background: #f7f5fc;
@@ -241,12 +241,15 @@ html[data-theme="dark"] .theme-toggle__icon--sun {
     --color-active-bg: #f0e9fb;
     --color-active-border: #e6daf9;
     --color-focus: rgb(109 40 217 / 45%);
+}
+
+.app-shell {
     display: grid;
     grid-template-columns: 14rem minmax(0, 1fr);
     min-height: 100dvh;
 }
 
-html[data-theme="dark"] .app-shell {
+html[data-theme="dark"] :is(.app-shell, .auth-shell) {
     --color-primary: #c4a4fd;
     --color-primary-hover: #dac5ff;
     --color-background: #15111f;
@@ -915,6 +918,79 @@ a:focus-visible {
     width: 100%;
 }
 
+.auth-shell {
+    background: radial-gradient(ellipse at 50% 35%, var(--color-active-bg), transparent 70%), var(--color-background);
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+}
+
+.auth-shell .site-header {
+    background: transparent;
+    color: var(--color-text);
+}
+
+.auth-shell .site-nav {
+    justify-content: flex-end;
+    min-height: 3.75rem;
+    padding: var(--space-xs) clamp(1rem, 4vw, 2rem);
+}
+
+.auth-shell .site-nav__logout button {
+    color: var(--color-text);
+}
+
+.auth-shell .theme-toggle:hover {
+    background: var(--color-active-bg);
+}
+
+.auth-shell .auth-page {
+    flex: 1;
+    flex-direction: column;
+    gap: clamp(1rem, 3vw, 1.5rem);
+    min-height: 0;
+}
+
+.auth-brand {
+    color: var(--color-text);
+    font-size: clamp(2.5rem, 7vw, 3.75rem);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.auth-brand span,
+.app-shell .site-logo span {
+    color: var(--color-primary);
+}
+
+.auth-shell .auth-card {
+    border-radius: 1rem;
+    max-width: 26rem;
+    padding: clamp(1.25rem, 5vw, 2rem);
+}
+
+.auth-shell .auth-card h1 {
+    font-size: clamp(1.375rem, 4vw, 1.75rem);
+    line-height: 1.25;
+}
+
+.auth-shell .auth-form input:not([type="hidden"]) {
+    background: var(--color-active-bg);
+    border-color: var(--color-active-border);
+    min-height: 2.75rem;
+}
+
+.auth-shell .auth-form input:not([type="hidden"]):focus {
+    border-color: var(--color-primary);
+}
+
+.auth-shell .auth-form button {
+    font-weight: 700;
+    min-height: 2.75rem;
+}
+
 .form-message {
     border-radius: var(--radius-sm);
     margin: 0 0 var(--space-md);
@@ -1083,13 +1159,13 @@ html[data-theme="dark"] .form-message--error {
         padding-top: var(--space-sm);
     }
 
-    body:not(.app-shell) .site-nav {
+    body:not(.app-shell, .auth-shell) .site-nav {
         align-items: center;
         display: grid;
         grid-template-columns: 1fr auto;
     }
 
-    body:not(.app-shell) .site-nav__links {
+    body:not(.app-shell, .auth-shell) .site-nav__links {
         grid-column: 1 / -1;
         grid-row: 2;
     }
@@ -1100,6 +1176,11 @@ html[data-theme="dark"] .form-message--error {
         overflow-x: auto;
         padding-bottom: var(--space-xs);
         width: 100%;
+    }
+
+    .auth-shell .site-nav {
+        align-items: center;
+        flex-direction: row;
     }
 
     .dashboard {
