@@ -35,23 +35,26 @@ $isLoggedIn = isset($_SESSION['user']);
     </script>
     <link rel="stylesheet" href="/styles/dashboard.css?v=<?= (int) filemtime(dirname(__DIR__) . '/styles/dashboard.css') ?>">
 </head>
-<body>
+<body<?= $isLoggedIn ? ' class="app-shell"' : '' ?>>
     <header class="site-header">
-        <nav class="site-nav" aria-label="Główna nawigacja">
+        <div class="site-nav">
             <a class="site-logo" href="/">SplitBill</a>
-            <div class="site-nav__links">
+            <nav class="site-nav__links" aria-label="Główna nawigacja">
                 <a href="/"<?= $isHome ? ' class="is-active" aria-current="page"' : '' ?>><?= $isLoggedIn ? 'Pulpit' : 'Start' ?></a>
+                <a href="/groups"<?= $isGroups ? ' class="is-active" aria-current="' . ($currentPath === '/groups' ? 'page' : 'location') . '"' : '' ?>>Moje grupy</a>
                 <a href="/dashboard"<?= $isDashboard ? ' class="is-active" aria-current="page"' : '' ?>>Podziel rachunek</a>
                 <a href="/bills/history"<?= $isBillHistory ? ' class="is-active" aria-current="page"' : '' ?>>Historia rachunków</a>
-                <a href="/groups"<?= $isGroups ? ' class="is-active"' : '' ?><?= $currentPath === '/groups' ? ' aria-current="page"' : '' ?>>Moje grupy</a>
+                <?php if (!$isLoggedIn): ?>
+                    <a href="/login"<?= $currentPath === '/login' ? ' class="is-active" aria-current="page"' : '' ?>>Logowanie</a>
+                    <a href="/register"<?= $currentPath === '/register' ? ' class="is-active" aria-current="page"' : '' ?>>Rejestracja</a>
+                <?php endif; ?>
+            </nav>
+            <div class="site-nav__actions">
                 <?php if ($isLoggedIn): ?>
                     <form class="site-nav__logout" action="/logout" method="post">
                         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(\App\Csrf::token()) ?>">
                         <button type="submit">Wyloguj</button>
                     </form>
-                <?php else: ?>
-                    <a href="/login"<?= $currentPath === '/login' ? ' class="is-active" aria-current="page"' : '' ?>>Logowanie</a>
-                    <a href="/register"<?= $currentPath === '/register' ? ' class="is-active" aria-current="page"' : '' ?>>Rejestracja</a>
                 <?php endif; ?>
                 <button
                     class="theme-toggle"
@@ -69,7 +72,7 @@ $isLoggedIn = isset($_SESSION['user']);
                     </svg>
                 </button>
             </div>
-        </nav>
+        </div>
     </header>
     <?= $content ?>
     <script src="/js/theme.js?v=<?= (int) filemtime(dirname(__DIR__) . '/js/theme.js') ?>" defer></script>

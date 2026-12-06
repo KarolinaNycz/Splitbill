@@ -1,8 +1,8 @@
 <?php
 $metrics = [
-    'toPayCents' => 'Do zapłaty',
-    'toReceiveCents' => 'Do otrzymania',
-    'netCents' => 'Bilans ogólny',
+    'toPayCents' => ['Do zapłaty', 'pay', '↗'],
+    'toReceiveCents' => ['Do otrzymania', 'receive', '↙'],
+    'netCents' => ['Bilans ogólny', 'net', '↔'],
 ];
 $formatAmount = static function (int $cents, string $currency): string {
     return ($cents < 0 ? '−' : '')
@@ -19,14 +19,17 @@ $formatAmount = static function (int $cents, string $currency): string {
     </header>
 
     <section class="overview__balances" aria-label="Podsumowanie wydatków grupowych">
-        <?php foreach ($metrics as $key => $label): ?>
-            <section class="bill-card overview__balance<?= $key === 'netCents' ? ' overview__balance--net' : '' ?>">
-                <h2><?= $label ?></h2>
+        <?php foreach ($metrics as $key => [$label, $kind, $symbol]): ?>
+            <section class="bill-card overview__balance overview__balance--<?= $kind ?>">
+                <div class="overview__balance-heading">
+                    <h2><?= $label ?></h2>
+                    <span aria-hidden="true"><?= $symbol ?></span>
+                </div>
                 <?php if ($balances === []): ?>
                     <p class="overview__amount">0,00 PLN</p>
                 <?php else: ?>
                     <?php foreach ($balances as $currency => $balance): ?>
-                        <p class="overview__amount"><?= htmlspecialchars($formatAmount($balance[$key], $currency)) ?></p>
+                        <p class="overview__amount"><?= $key === 'netCents' && $balance[$key] > 0 ? '+' : '' ?><?= htmlspecialchars($formatAmount($balance[$key], $currency)) ?></p>
                     <?php endforeach; ?>
                 <?php endif; ?>
             </section>
