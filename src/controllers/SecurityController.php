@@ -36,7 +36,7 @@ final class SecurityController extends AppController
                 'email' => $user->getEmail(),
             ];
 
-            header('Location: /dashboard', true, 303);
+            header('Location: /', true, 303);
             exit;
         }
 

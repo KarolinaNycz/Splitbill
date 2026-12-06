@@ -40,7 +40,7 @@ $isLoggedIn = isset($_SESSION['user']);
         <nav class="site-nav" aria-label="Główna nawigacja">
             <a class="site-logo" href="/">SplitBill</a>
             <div class="site-nav__links">
-                <a href="/"<?= $isHome ? ' class="is-active" aria-current="page"' : '' ?>>Start</a>
+                <a href="/"<?= $isHome ? ' class="is-active" aria-current="page"' : '' ?>><?= $isLoggedIn ? 'Pulpit' : 'Start' ?></a>
                 <a href="/dashboard"<?= $isDashboard ? ' class="is-active" aria-current="page"' : '' ?>>Podziel rachunek</a>
                 <a href="/bills/history"<?= $isBillHistory ? ' class="is-active" aria-current="page"' : '' ?>>Historia rachunków</a>
                 <a href="/groups"<?= $isGroups ? ' class="is-active"' : '' ?><?= $currentPath === '/groups' ? ' aria-current="page"' : '' ?>>Moje grupy</a>
