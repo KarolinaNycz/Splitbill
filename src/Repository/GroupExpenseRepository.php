@@ -88,11 +88,11 @@ final class GroupExpenseRepository
         return $balances;
     }
 
-    /** @return list<array{groupId: int, groupName: string, name: string, totalCents: int, currency: string}> */
+    /** @return list<array{groupId: int, groupName: string, name: string, totalCents: int, currency: string, createdAt: DateTimeImmutable}> */
     public function findRecentForMember(int $userId): array
     {
         $statement = Database::connection()->prepare(
-            'SELECT g.id AS group_id, g.name AS group_name, e.name, e.total_cents, e.currency
+            'SELECT g.id AS group_id, g.name AS group_name, e.name, e.total_cents, e.currency, e.created_at
              FROM group_expenses e
              JOIN expense_groups g ON g.id = e.group_id
              LEFT JOIN expense_group_members m ON m.group_id = g.id AND m.user_id = :member_id
@@ -108,6 +108,7 @@ final class GroupExpenseRepository
             'name' => $row['name'],
             'totalCents' => (int) $row['total_cents'],
             'currency' => $row['currency'],
+            'createdAt' => new DateTimeImmutable($row['created_at']),
         ], $statement->fetchAll(PDO::FETCH_ASSOC));
     }
 

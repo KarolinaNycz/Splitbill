@@ -1,4 +1,5 @@
 <?php
+$timezone = new DateTimeZone('Europe/Warsaw');
 $metrics = [
     'toPayCents' => ['Do zapłaty', 'pay', '↗'],
     'toReceiveCents' => ['Do otrzymania', 'receive', '↙'],
@@ -44,10 +45,14 @@ $formatAmount = static function (int $cents, string $currency): string {
             <?php else: ?>
                 <ul class="overview__list">
                     <?php foreach ($recentExpenses as $expense): ?>
+                        <?php $createdAt = $expense['createdAt']->setTimezone($timezone); ?>
                         <li>
                             <span>
                                 <strong><?= htmlspecialchars($expense['name']) ?></strong>
-                                <a href="/groups/<?= $expense['groupId'] ?>#group-expenses-heading"><?= htmlspecialchars($expense['groupName']) ?></a>
+                                <span class="overview__expense-meta">
+                                    <a href="/groups/<?= $expense['groupId'] ?>#group-expenses-heading"><?= htmlspecialchars($expense['groupName']) ?></a>
+                                    <time datetime="<?= $createdAt->format(DATE_ATOM) ?>"><?= $createdAt->format('d.m.Y') ?></time>
+                                </span>
                             </span>
                             <strong><?= htmlspecialchars($formatAmount($expense['totalCents'], $expense['currency'])) ?></strong>
                         </li>
